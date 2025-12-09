@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>25번 도구 · World Free Content Maker · 월드 무료 자료 생성 도구</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-main: #f3f4f6;
+      --bg-card: #ffffff;
+      --border-subtle: #e5e7eb;
+      --text-main: #111827;
+      --text-sub: #4b5563;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --danger: #b91c1c;
+      --warn: #d97706;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    .app-root {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    header.app-header {
+      background: linear-gradient(135deg, #eff6ff, #f9fafb);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 18px;
+      border: 1px solid #e5e7eb;
+    }
+
+    header .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .app-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: baseline;
+    }
+
+    .app-title span.en {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1d4ed8;
+    }
+
+    .app-title span.kr {
+      font-size: 13px;
+      font-weight: 500;
+      color: #4b5563;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 11px;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffffaa;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .badge.primary {
+      border-color: #bfdbfe;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .badge.small {
+      font-size: 10px;
+      padding: 1px 7px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 880px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-soft);
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title span.index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .card-sub {
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .card-section {
+      border-radius: var(--radius-md);
+      background: #f9fafb;
+      border: 1px dashed #e5e7eb;
+      padding: 8px 10px;
+      font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .card-section strong {
+      color: #111827;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 2px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      color: #374151;
+      margin-top: 6px;
+      margin-bottom: 2px;
+    }
+
+    label span.req {
+      color: #b91c1c;
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: 1px solid #d1d5db;
+      font-size: 12px;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 64px;
+      max-height: 220px;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 1px #bfdbfe;
+    }
+
+    .hint {
+      font-size: 10px;
+      color: #6b7280;
+      margin-top: 1px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      padding: 4px 10px;
+      font-size: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    button.primary {
+      border-color: #2563eb;
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    button.ghost {
+      background: transparent;
+    }
+
+    button.danger {
+      border-color: #b91c1c;
+      color: #b91c1c;
+      background: #fef2f2;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      color: #4b5563;
+      gap: 4px;
+    }
+
+    .pill.ok {
+      border-color: #bbf7d0;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .pill.warn {
+      border-color: #fed7aa;
+      background: #ffedd5;
+      color: #92400e;
+    }
+
+    .pill.err {
+      border-color: #fecaca;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    @media (max-width: 720px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .summary-item {
+      padding: 6px 8px;
+      border-radius: 9px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .summary-label {
+      font-size: 10px;
+      color: #6b7280;
+    }
+
+    .summary-value {
+      font-size: 12px;
+      font-weight: 600;
+      color: #111827;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .summary-mini {
+      font-size: 10px;
+      color: #6b7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .output-box {
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      padding: 8px;
+      min-height: 120px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      overflow-y: auto;
+      max-height: 260px;
+    }
+
+    .output-placeholder {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 6px;
+    }
+
+    thead {
+      background: #f3f4f6;
+    }
+
+    th,
+    td {
+      padding: 5px 6px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    th {
+      font-weight: 600;
+      color: #4b5563;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    .tagline {
+      font-size: 10px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .log-list {
+      list-style: none;
+      padding: 0;
+      margin: 4px 0 0;
+      max-height: 180px;
+      overflow-y: auto;
+      font-size: 10px;
+    }
+
+    .log-list li {
+      padding: 3px 4px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .log-left {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .log-level {
+      font-weight: 600;
+    }
+
+    .log-level.INFO {
+      color: #166534;
+    }
+
+    .log-level.WARN {
+      color: #92400e;
+    }
+
+    .log-level.ERROR {
+      color: #b91c1c;
+    }
+
+    .log-msg {
+      color: #374151;
+    }
+
+    .log-time {
+      white-space: nowrap;
+      color: #9ca3af;
+    }
+
+    .pill-small {
+      font-size: 9px;
+      padding: 1px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-root">
+    <header class="app-header">
+      <div class="title-row">
+        <div class="app-title">
+          <span class="en">25번 · World Free Content Maker</span>
+          <span class="kr">월드 무료 자료 생성 도구</span>
+        </div>
+        <div class="badge-row">
+          <span class="badge primary">Local-only · Safe DOM</span>
+          <span class="badge small">No Server</span>
+          <span class="badge small">No Timer</span>
+          <span class="badge small">저장: localStorage(JSON)</span>
+        </div>
+      </div>
+      <div class="meta-row">
+        <span>🧩 toolId: <strong>25</strong>, module: <code>world_free_content</code></span>
+        <span>💾 keys:
+          <code>wic_world_free_content_state_v1</code>,
+          <code>wic_world_free_content_projects_v1</code>,
+          <code>wic_world_free_content_logs_v1</code>
+        </span>
+        <span>🛠 관리: 7번 Setting · 6번 Optimizer · 15번 Tester</span>
+      </div>
+      <div class="tagline">
+        유료 보고서·서적에서 <strong>허용 범위 안의 정보</strong>만 뽑아, 블로그/홈페이지/메일용
+        <strong>무료 안내 자료</strong> 텍스트를 빠르게 조합하는 전용 도구입니다. (텍스트 구성만, 저작권 판단은 사용자가 직접)
+      </div>
+    </header>
+
+    <!-- 0. 요약 상태 -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <span class="index">0</span>
+          <span>요약 상태 · 한눈에 보기</span>
+        </div>
+        <div class="btn-row">
+          <button id="btnRefreshSummary">🔄 요약 새로고침</button>
+        </div>
+      </div>
+      <div class="card-section">
+        <strong>읽기만 해도 흐름 파악:</strong> ① 왼쪽에서 원본 자료 정보를 적고 →
+        ② 무료 자료 타입·채널을 고르고 →
+        ③ 핵심 포인트를 bullet로 정리 →
+        ④ 한 번에 초안을 만들고 저장/재사용합니다.
+      </div>
+      <div class="summary-grid" style="margin-top:8px;">
+        <div class="summary-item">
+          <div class="summary-label">📁 저장된 프로젝트 수</div>
+          <div class="summary-value" id="summaryProjectCount">0개</div>
+          <div class="summary-mini">무료 자료 조합 세트 기준</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">📝 마지막 프로젝트</div>
+          <div class="summary-value" id="summaryLastProject">-</div>
+          <div class="summary-mini" id="summaryLastProjectType">-</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">✂️ 최근 생성 텍스트</div>
+          <div class="summary-value" id="summaryLastOutput">-</div>
+          <div class="summary-mini">처음 1줄 미리보기</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">⚠️ 최근 경고/오류</div>
+          <div class="summary-value" id="summaryLastError">없음</div>
+          <div class="summary-mini">필수 입력 누락 등</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" style="margin-top:14px;">
+      <!-- 왼쪽 열 -->
+      <div class="grid-col">
+        <!-- 1. 원본 자료 정보 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="index">1</span>
+              <span>원본 자료 정보 · Source</span>
+            </div>
+            <div class="btn-row">
+              <button id="btnSourceExample">💡 예시 채우기</button>
+              <button id="btnSourceReset" class="ghost">🧹 기본정보 초기화</button>
+            </div>
+          </div>
+          <div class="card-sub">
+            유료 보고서/서적 등 <strong>원본 상품</strong> 정보를 한 번만 잘 적어 두면, 다양한 무료 자료 버전을 만들 때 계속 재사용할 수 있습니다.
+          </div>
+          <div>
+            <label for="srcType">자료 구분<span class="req">*</span></label>
+            <select id="srcType">
+              <option value="">선택</option>
+              <option value="report">시장·기술 보고서</option>
+              <option value="book">전문 서적</option>
+              <option value="newsletter">발행사 뉴스레터/브로슈어</option>
+              <option value="other">기타 참고 자료</option>
+            </select>
+            <div class="hint">어떤 종류의 원본 자료인지 크게만 구분해도 충분합니다.</div>
+
+            <label for="srcTitle">원본 제목 / 상품명<span class="req">*</span></label>
+            <input id="srcTitle" type="text" placeholder="예: 2026년 글로벌 반도체용 글라스 서브스트레이트 시장 보고서" />
+            <div class="hint">실제 발행사 제목을 그대로 적습니다. (내부 관리용)</div>
+
+            <label for="srcPublisher">발행사 / 출판사<span class="req">*</span></label>
+            <input id="srcPublisher" type="text" placeholder="예: Fuji Keizai, MarketsandMarkets, World Industrial Info 등" />
+
+            <label for="srcYear">발행 연도 / 버전</label>
+            <input id="srcYear" type="text" placeholder="예: 2025, 2025-2026, 18th Edition 등" />
+
+            <label for="srcCode">내부 코드 / 메모</label>
+            <input id="srcCode" type="text" placeholder="예: WIC-FK-GLASS-2026-01" />
+            <div class="hint">WIC 내부 코드나 거래처별 관리용 번호를 적어둡니다.</div>
+
+            <label for="srcNote">내부 비고 (고객/연구 분야 등)</label>
+            <textarea id="srcNote" placeholder="예: 주요 고객군: 국책연구소·반도체 패키징, 관련 연구분야: 글라스 서브스트레이트, 첨단 패키지 등"></textarea>
+
+            <label for="srcSafety">저작권·안전 메모 (선택)</label>
+            <textarea id="srcSafety" placeholder="예: 목차/요약 수준만 사용, 표·그래프 그대로 사용 금지, 발행사 이름·년도를 명확히 표기 등"></textarea>
+            <div class="hint">실제 저작권 판단·최종 책임은 사용자에게 있습니다. 이 도구는 텍스트 구성만 도와줍니다.</div>
+          </div>
+        </section>
+
+        <!-- 2. 무료 자료 타입 & 채널 -->
+        <section class="card" style="margin-top:14px;">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="index">2</span>
+              <span>무료 자료 타입 & 채널</span>
+            </div>
+            <div class="btn-row">
+              <button id="btnFreeExample">💡 예시 채우기</button>
+              <button id="btnFreeReset" class="ghost">🧹 입력 초기화</button>
+            </div>
+          </div>
+          <div class="card-sub">
+            이번에 만들 <strong>무료 자료의 모양</strong>(블로그 글, 홈페이지 안내, 이메일, SNS 카드 등)과
+            <strong>누구에게 보낼지</strong>를 정합니다.
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="freeType">무료 자료 타입<span class="req">*</span></label>
+              <select id="freeType">
+                <option value="">선택</option>
+                <option value="blog">블로그 글 (긴 설명)</option>
+                <option value="web">홈페이지 소개 문구</option>
+                <option value="email">메일 안내문</option>
+                <option value="sns">SNS 카드 텍스트</option>
+                <option value="sheet">요약 자료(한 장) 소개</option>
+              </select>
+
+              <label for="freeChannel">채널 / 위치</label>
+              <input id="freeChannel" type="text" placeholder="예: Naver 블로그, WIC 홈페이지, 고객 메일링, 카카오톡 채널 등" />
+
+              <label for="freeAudience">목표 독자</label>
+              <input id="freeAudience" type="text" placeholder="예: 국책연구소 연구원, 기업 R&D, 구매팀, 대학 연구실 등" />
+            </div>
+            <div>
+              <label for="freeLength">길이 / 분량</label>
+              <input id="freeLength" type="text" placeholder="예: 3~5문단, 500~800자, 1분 내 읽기 등" />
+
+              <label for="freeTone">톤 & 스타일</label>
+              <input id="freeTone" type="text" placeholder="예: 차분한 안내, 실무 중심, 연구자 친화, 영업 느낌 최소 등" />
+
+              <label for="freeLanguage">언어</label>
+              <select id="freeLanguage">
+                <option value="ko">한국어 (기본)</option>
+                <option value="en">영어</option>
+                <option value="mix">한·영 혼합</option>
+              </select>
+            </div>
+          </div>
+          <div class="hint">이 영역은 “이 무료 자료가 어디에, 누구에게, 어떤 느낌으로 나갈지”를 정리하는 카드입니다.</div>
+        </section>
+
+        <!-- 3. 핵심 포인트 추출 -->
+        <section class="card" style="margin-top:14px;">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="index">3</span>
+              <span>핵심 포인트 정리 (안전한 범위만)</span>
+            </div>
+          </div>
+          <div class="card-sub">
+            원본 자료에서 <strong>안전하게 쓸 수 있는 부분</strong>만 bullet로 정리합니다. (목차 키워드, 발행사 소개 문구, 공개되어 있는 요약 등)
+          </div>
+          <div>
+            <label for="corePoints">핵심 포인트 (bullet 형식)<span class="req">*</span></label>
+            <textarea id="corePoints" placeholder="- 시장 범위: 글로벌 / 2025~2030 전망
+- 주요 적용 분야: 반도체 패키징, 첨단 패키지용 글라스 서브스트레이트
+- 수요가 빠르게 늘어나는 지역: 아시아(한국·대만 등)
+- 발행사: Fuji Keizai / 시장·기술 분석 전문 기관"></textarea>
+            <div class="hint">한 줄당 한 포인트씩 적으면, 생성되는 문구에서 자동으로 풀어서 사용됩니다.</div>
+
+            <label for="cautionNotes">주의 메모 (내부 참고용)</label>
+            <textarea id="cautionNotes" placeholder="예: 정확한 수치·그래프는 사용 금지, 무료 자료에는 개략적 경향만 언급, 상세 수치는 유료 보고서 안내로 유도 등"></textarea>
+            <div class="hint">이 메모는 생성 텍스트에는 직접 들어가지 않고, 사용자가 나중에 확인할 참고용입니다.</div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 오른쪽 열 -->
+      <div class="grid-col">
+        <!-- 4. 무료 자료 초안 생성 & 복사 -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="index">4</span>
+              <span>무료 자료 초안 생성 & 복사</span>
+            </div>
+            <div class="btn-row">
+              <button id="btnGenerateDraft" class="primary">▶ 무료 자료 생성</button>
+              <button id="btnCopyDraft">📋 전체 복사</button>
+            </div>
+          </div>
+          <div class="card-sub">
+            아래 버튼을 누르면, 지금까지 입력한 정보를 모아서 <strong>기본 구조(제목/소개/핵심 내용/안내 문구)</strong>를 가진 텍스트 초안을 만듭니다.
+            (이후 문장은 사용자가 직접 다듬어서 사용)
+          </div>
+          <div class="card-section">
+            <strong>생성 구조 예시:</strong>
+            [제목] → [한 줄 소개] → [핵심 포인트를 풀어 쓴 본문 2~4문단] →
+            [유료 보고서/서비스로 연결하는 안내 문장]
+          </div>
+          <label>생성 결과</label>
+          <div id="draftOutput" class="output-box">
+            <div class="output-placeholder">
+              아직 생성된 텍스트가 없습니다. 왼쪽에서 정보를 채운 뒤, 상단의 [무료 자료 생성] 버튼을 눌러 보세요.
+            </div>
+          </div>
+          <label for="draftMemo">이 초안에 대한 내부 메모 (선택)</label>
+          <textarea id="draftMemo" placeholder="예: 고객 A사용, 블로그 버전 / 수치 언급 부분은 다시 확인 필요 등"></textarea>
+        </section>
+
+        <!-- 5. 프로젝트 저장 & 불러오기 -->
+        <section class="card" style="margin-top:14px;">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="index">5</span>
+              <span>프로젝트 저장 & 불러오기</span>
+            </div>
+            <div class="btn-row">
+              <button id="btnSaveProject" class="primary">💾 현재 조합 저장</button>
+            </div>
+          </div>
+          <div class="card-sub">
+            한 번 조합한 세트를 “프로젝트”로 저장해 두고, 나중에 제목/채널만 바꿔서 재사용합니다.
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="projectName">저장 이름<span class="req">*</span></label>
+              <input id="projectName" type="text" placeholder="예: GLASS_2026_블로그무료자료_v1" />
+              <label for="projectTags">태그 (쉼표로 구분)</label>
+              <input id="projectTags" type="text" placeholder="예: 글라스, 반도체, 블로그, 연구소" />
+            </div>
+            <div>
+              <div class="card-section">
+                <strong>Tip.</strong><br />
+                · 같은 원본 자료에서 여러 버전을 만들면 뒤에 _blog / _web / _mail 등을 붙입니다.<br />
+                · 실험용 버전은 v0, 실제 사용은 v1 이후로 관리할 수 있습니다.
+              </div>
+            </div>
+          </div>
+          <div class="btn-row" style="margin-top:6px;">
+            <input id="projectSearch" type="text" placeholder="검색: 이름 / 태그 / 채널" style="flex:1; min-width:140px;" />
+            <button id="btnRefreshProjects">🔄 목록 새로고침</button>
+          </div>
+          <div style="margin-top:6px; max-height:190px; overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>이름</th>
+                  <th>타입</th>
+                  <th>채널</th>
+                  <th>업데이트</th>
+                  <th class="text-center">동작</th>
+                </tr>
+              </thead>
+              <tbody id="projectTableBody">
+                <tr>
+                  <td colspan="5" class="text-center" style="color:#9ca3af;">
+                    저장된 프로젝트가 없습니다. 위에서 [현재 조합 저장]을 눌러 보세요.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. 내부 로그 -->
+        <section class="card" style="margin-top:14px;">
+          <div class="card-header">
+            <div class="card-title">
+              <span class="index">6</span>
+              <span>내부 로그 · 상태 스냅샷</span>
+            </div>
+            <div class="btn-row">
+              <button id="btnRefreshLogs">🔄 로그 새로고침</button>
+              <button id="btnClearLogs" class="danger">🧹 로그 전체 삭제</button>
+            </div>
+          </div>
+          <div class="card-sub">
+            6번 WIC Engine Optimizer, 15번 Common Module Tester가 읽을 수 있도록
+            <strong>JSON 배열 구조</strong>로 상태를 저장합니다. (브라우저 localStorage에만 저장)
+          </div>
+          <div class="card-section">
+            <span class="pill pill-small ok">localStorage 키: wic_world_free_content_logs_v1, wic_world_free_content_projects_v1</span>
+          </div>
+          <ul id="logList" class="log-list">
+            <li>
+              <div class="log-left">
+                <span class="log-level INFO">INFO</span>
+                <span class="log-msg">World Free Content Maker 준비 완료</span>
+              </div>
+              <span class="log-time">-</span>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEYS = {
+        state: "wic_world_free_content_state_v1",
+        projects: "wic_world_free_content_projects_v1",
+        logs: "wic_world_free_content_logs_v1",
+      };
+
+      let state = {
+        lastOutputPreview: "",
+      };
+
+      let projects = [];
+      let logs = [];
+
+      function nowISO() {
+        return new Date().toISOString();
+      }
+
+      function formatKoreanDateTime(iso) {
+        if (!iso) return "-";
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return "-";
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, "0");
+        const dd = String(d.getDate()).padStart(2, "0");
+        const hh = String(d.getHours()).padStart(2, "0");
+        const mi = String(d.getMinutes()).padStart(2, "0");
+        return yyyy + "-" + mm + "-" + dd + " " + hh + ":" + mi;
+      }
+
+      function saveAll() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.state, JSON.stringify(state));
+          localStorage.setItem(STORAGE_KEYS.projects, JSON.stringify(projects));
+          localStorage.setItem(STORAGE_KEYS.logs, JSON.stringify(logs));
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      function loadAll() {
+        try {
+          const s = localStorage.getItem(STORAGE_KEYS.state);
+          const p = localStorage.getItem(STORAGE_KEYS.projects);
+          const l = localStorage.getItem(STORAGE_KEYS.logs);
+          if (s) state = JSON.parse(s);
+          if (p) projects = JSON.parse(p);
+          if (l) logs = JSON.parse(l);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      function addLog(level, message, extra) {
+        const entry = {
+          time: nowISO(),
+          level,
+          message,
+          extra: extra || null,
+        };
+        logs.push(entry);
+        if (logs.length > 200) {
+          logs = logs.slice(-200);
+        }
+        saveAll();
+        renderLogs();
+      }
+
+      function getRequiredInputValues() {
+        return {
+          srcType: document.getElementById("srcType").value.trim(),
+          srcTitle: document.getElementById("srcTitle").value.trim(),
+          srcPublisher: document.getElementById("srcPublisher").value.trim(),
+          freeType: document.getElementById("freeType").value.trim(),
+          corePoints: document.getElementById("corePoints").value.trim(),
+        };
+      }
+
+      function validateForDraft() {
+        const v = getRequiredInputValues();
+        const missing = [];
+        if (!v.srcType) missing.push("자료 구분");
+        if (!v.srcTitle) missing.push("원본 제목");
+        if (!v.srcPublisher) missing.push("발행사");
+        if (!v.freeType) missing.push("무료 자료 타입");
+        if (!v.corePoints) missing.push("핵심 포인트");
+        if (missing.length > 0) {
+          const msg = "필수 항목 누락: " + missing.join(", ");
+          alert(msg);
+          addLog("WARN", msg, { missing });
+          return false;
+        }
+        return true;
+      }
+
+      function generateDraft() {
+        if (!validateForDraft()) return;
+
+        const srcType = document.getElementById("srcType").value.trim();
+        const srcTitle = document.getElementById("srcTitle").value.trim();
+        const srcPublisher = document.getElementById("srcPublisher").value.trim();
+        const srcYear = document.getElementById("srcYear").value.trim();
+        const srcCode = document.getElementById("srcCode").value.trim();
+        const srcNote = document.getElementById("srcNote").value.trim();
+
+        const freeType = document.getElementById("freeType").value.trim();
+        const freeChannel = document.getElementById("freeChannel").value.trim();
+        const freeAudience = document.getElementById("freeAudience").value.trim();
+        const freeLength = document.getElementById("freeLength").value.trim();
+        const freeTone = document.getElementById("freeTone").value.trim();
+        const freeLanguage = document.getElementById("freeLanguage").value.trim();
+        const corePoints = document.getElementById("corePoints").value.trim();
+        const cautionNotes = document.getElementById("cautionNotes").value.trim();
+
+        const points = corePoints
+          .split("\n")
+          .map((s) => s.trim())
+          .filter((s) => s.length > 0);
+
+        const typeLabelMap = {
+          report: "시장·기술 보고서",
+          book: "전문 서적",
+          newsletter: "뉴스레터/브로슈어",
+          other: "기타 자료",
+        };
+        const freeTypeLabelMap = {
+          blog: "블로그 글",
+          web: "홈페이지 소개 문구",
+          email: "메일 안내문",
+          sns: "SNS 카드 텍스트",
+          sheet: "요약 자료(한 장) 소개",
+        };
+        const srcTypeLabel = typeLabelMap[srcType] || "자료";
+        const freeTypeLabel = freeTypeLabelMap[freeType] || "무료 안내문";
+
+        const headerTitle = "[무료 안내] " + srcTitle;
+        const oneLineIntroParts = [];
+        oneLineIntroParts.push(srcPublisher + "에서 발간한 " + srcTypeLabel + "을(를) 바탕으로");
+        oneLineIntroParts.push("연구소·기업 고객께 도움이 될 만한 핵심 내용을 짧게 정리했습니다.");
+        const oneLineIntro = oneLineIntroParts.join(" ");
+
+        let bodyIntro = "";
+        if (freeAudience) {
+          bodyIntro += freeAudience + "를 주요 대상으로,\n";
+        }
+        if (freeChannel) {
+          bodyIntro += freeChannel + "에 공개할 " + freeTypeLabel + "입니다.\n";
+        } else {
+          bodyIntro += "WIC에서 제공하는 무료 안내용 " + freeTypeLabel + "입니다.\n";
+        }
+
+        if (srcYear) {
+          bodyIntro +=
+            "\n이 자료는 " + srcYear + "를 기준으로 작성된 " + srcPublisher + "의 분석 내용을 참고했습니다.\n";
+        } else {
+          bodyIntro += "\n이 자료는 " + srcPublisher + "의 공개 정보를 참고했습니다.\n";
+        }
+
+        if (freeTone) {
+          bodyIntro += "(톤 & 스타일: " + freeTone + ")\n";
+        }
+
+        let pointText = "";
+        if (points.length > 0) {
+          pointText += "\n[핵심 포인트 요약]\n";
+          points.forEach((p, idx) => {
+            pointText += (idx + 1) + ") " + p + "\n";
+          });
+        }
+
+        let guideText = "\n[안내 및 유의사항]\n";
+        guideText +=
+          "- 아래 내용은 전체 보고서의 일부 방향과 개략적인 흐름만 소개합니다.\n";
+        guideText +=
+          "- 상세 수치, 세부 그래프, 구체적인 데이터는 실제 유료 보고서를 통해 확인하실 수 있습니다.\n";
+        guideText +=
+          "- 인용 시 발행사(" + srcPublisher + ")와 발행 연도" + (srcYear ? "(" + srcYear + ")" : "") + "를 함께 표기해 주시기 바랍니다.\n";
+
+        if (cautionNotes) {
+          guideText += "- 내부 주의 메모: " + cautionNotes.replace(/\n/g, " / ") + "\n";
+        }
+
+        let connectText = "\n[유료 보고서/서비스 안내]\n";
+        connectText +=
+          "· 본 무료 안내는 전체 보고서의 방향을 간단히 보여드리기 위한 용도입니다.\n";
+        connectText +=
+          "· 상세 목차, 세부 시장규모·예측 데이터, 경쟁사 분석 등이 필요하시면 WIC로 문의해 주세요.\n";
+        connectText +=
+          "· 문의 시 원본 제목: \"" +
+          srcTitle +
+          "\"" +
+          (srcCode ? " / 내부 코드: " + srcCode : "") +
+          "를 함께 알려주시면 빠르게 안내해 드릴 수 있습니다.\n";
+
+        const lengthInfo = freeLength ? " (예상 분량: " + freeLength + ")" : "";
+        const languageInfo =
+          freeLanguage === "en"
+            ? " (언어: 영어)"
+            : freeLanguage === "mix"
+            ? " (언어: 한·영 혼합)"
+            : " (언어: 한국어)";
+
+        const fullText =
+          headerTitle +
+          "\n\n" +
+          oneLineIntro +
+          "\n" +
+          languageInfo +
+          lengthInfo +
+          "\n\n" +
+          bodyIntro +
+          pointText +
+          guideText +
+          connectText;
+
+        const outputEl = document.getElementById("draftOutput");
+        outputEl.textContent = fullText;
+
+        const firstLine = fullText.split("\n").find((l) => l.trim().length > 0) || "";
+        state.lastOutputPreview = firstLine.slice(0, 50);
+        saveAll();
+        addLog("INFO", "무료 자료 초안 생성 완료", {
+          srcTitle,
+          freeType,
+          freeChannel,
+        });
+        renderSummary();
+      }
+
+      function copyDraft() {
+        const outputEl = document.getElementById("draftOutput");
+        const text = outputEl.textContent || "";
+        if (!text.trim()) {
+          alert("복사할 내용이 없습니다.");
+          return;
+        }
+        navigator.clipboard
+          .writeText(text)
+          .then(function () {
+            addLog("INFO", "생성 텍스트를 클립보드에 복사함", null);
+          })
+          .catch(function () {
+            alert("클립보드 복사에 문제가 있습니다. 텍스트를 직접 선택해서 복사해 주세요.");
+            addLog("WARN", "클립보드 복사 실패", null);
+          });
+      }
+
+      function gatherProjectFromForm() {
+        const srcType = document.getElementById("srcType").value.trim();
+        const srcTitle = document.getElementById("srcTitle").value.trim();
+        const srcPublisher = document.getElementById("srcPublisher").value.trim();
+        const srcYear = document.getElementById("srcYear").value.trim();
+        const srcCode = document.getElementById("srcCode").value.trim();
+        const srcNote = document.getElementById("srcNote").value.trim();
+        const srcSafety = document.getElementById("srcSafety").value.trim();
+
+        const freeType = document.getElementById("freeType").value.trim();
+        const freeChannel = document.getElementById("freeChannel").value.trim();
+        const freeAudience = document.getElementById("freeAudience").value.trim();
+        const freeLength = document.getElementById("freeLength").value.trim();
+        const freeTone = document.getElementById("freeTone").value.trim();
+        const freeLanguage = document.getElementById("freeLanguage").value.trim();
+
+        const corePoints = document.getElementById("corePoints").value.trim();
+        const cautionNotes = document.getElementById("cautionNotes").value.trim();
+        const draftMemo = document.getElementById("draftMemo").value.trim();
+        const draftText = document.getElementById("draftOutput").textContent || "";
+
+        return {
+          srcType,
+          srcTitle,
+          srcPublisher,
+          srcYear,
+          srcCode,
+          srcNote,
+          srcSafety,
+          freeType,
+          freeChannel,
+          freeAudience,
+          freeLength,
+          freeTone,
+          freeLanguage,
+          corePoints,
+          cautionNotes,
+          draftMemo,
+          draftText,
+        };
+      }
+
+      function saveProject() {
+        const projectName = document.getElementById("projectName").value.trim();
+        const projectTags = document.getElementById("projectTags").value.trim();
+        if (!projectName) {
+          alert("저장 이름을 입력해 주세요.");
+          addLog("WARN", "프로젝트 저장 실패: 저장 이름 없음", null);
+          return;
+        }
+
+        const data = gatherProjectFromForm();
+        if (!data.srcTitle || !data.freeType || !data.corePoints) {
+          alert("최소한 원본 제목, 무료 자료 타입, 핵심 포인트는 채우고 저장하는 것이 좋습니다.");
+        }
+
+        const existingIndex = projects.findIndex((p) => p.name === projectName);
+        const now = nowISO();
+
+        const project = {
+          name: projectName,
+          tags: projectTags,
+          createdAt: existingIndex >= 0 ? projects[existingIndex].createdAt : now,
+          updatedAt: now,
+          data,
+        };
+
+        if (existingIndex >= 0) {
+          projects[existingIndex] = project;
+        } else {
+          projects.push(project);
+        }
+
+        saveAll();
+        addLog("INFO", "프로젝트 저장 완료", { name: projectName });
+        renderProjects();
+        renderSummary();
+      }
+
+      function renderProjects() {
+        const tbody = document.getElementById("projectTableBody");
+        const search = (document.getElementById("projectSearch").value || "").trim().toLowerCase();
+
+        let filtered = projects.slice();
+        if (search) {
+          filtered = filtered.filter((p) => {
+            const hay =
+              (p.name || "") +
+              " " +
+              (p.tags || "") +
+              " " +
+              (p.data.freeChannel || "") +
+              " " +
+              (p.data.srcTitle || "");
+            return hay.toLowerCase().indexOf(search) !== -1;
+          });
+        }
+
+        tbody.innerHTML = "";
+        if (filtered.length === 0) {
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 5;
+          td.className = "text-center";
+          td.style.color = "#9ca3af";
+          td.textContent = "조건에 맞는 프로젝트가 없습니다.";
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        filtered
+          .slice()
+          .sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1))
+          .forEach((p) => {
+            const tr = document.createElement("tr");
+
+            const typeLabelMap = {
+              blog: "블로그",
+              web: "홈페이지",
+              email: "메일",
+              sns: "SNS",
+              sheet: "요약",
+            };
+            const typeLabel = typeLabelMap[p.data.freeType] || "-";
+
+            const tdName = document.createElement("td");
+            tdName.textContent = p.name;
+
+            const tdType = document.createElement("td");
+            tdType.textContent = typeLabel;
+
+            const tdChannel = document.createElement("td");
+            tdChannel.textContent = p.data.freeChannel || "-";
+
+            const tdDate = document.createElement("td");
+            tdDate.textContent = formatKoreanDateTime(p.updatedAt);
+
+            const tdActions = document.createElement("td");
+            tdActions.className = "text-center";
+            const btnLoad = document.createElement("button");
+            btnLoad.textContent = "불러오기";
+            btnLoad.style.marginRight = "4px";
+            btnLoad.addEventListener("click", function () {
+              loadProjectIntoForm(p);
+            });
+            const btnDelete = document.createElement("button");
+            btnDelete.textContent = "삭제";
+            btnDelete.className = "danger";
+            btnDelete.addEventListener("click", function () {
+              if (confirm('"' + p.name + '" 프로젝트를 삭제할까요?')) {
+                projects = projects.filter((x) => x.name !== p.name);
+                saveAll();
+                renderProjects();
+                renderSummary();
+                addLog("INFO", "프로젝트 삭제", { name: p.name });
+              }
+            });
+            tdActions.appendChild(btnLoad);
+            tdActions.appendChild(btnDelete);
+
+            tr.appendChild(tdName);
+            tr.appendChild(tdType);
+            tr.appendChild(tdChannel);
+            tr.appendChild(tdDate);
+            tr.appendChild(tdActions);
+
+            tbody.appendChild(tr);
+          });
+      }
+
+      function loadProjectIntoForm(project) {
+        const d = project.data || {};
+        document.getElementById("srcType").value = d.srcType || "";
+        document.getElementById("srcTitle").value = d.srcTitle || "";
+        document.getElementById("srcPublisher").value = d.srcPublisher || "";
+        document.getElementById("srcYear").value = d.srcYear || "";
+        document.getElementById("srcCode").value = d.srcCode || "";
+        document.getElementById("srcNote").value = d.srcNote || "";
+        document.getElementById("srcSafety").value = d.srcSafety || "";
+
+        document.getElementById("freeType").value = d.freeType || "";
+        document.getElementById("freeChannel").value = d.freeChannel || "";
+        document.getElementById("freeAudience").value = d.freeAudience || "";
+        document.getElementById("freeLength").value = d.freeLength || "";
+        document.getElementById("freeTone").value = d.freeTone || "";
+        document.getElementById("freeLanguage").value = d.freeLanguage || "ko";
+
+        document.getElementById("corePoints").value = d.corePoints || "";
+        document.getElementById("cautionNotes").value = d.cautionNotes || "";
+        document.getElementById("draftMemo").value = d.draftMemo || "";
+
+        const outputEl = document.getElementById("draftOutput");
+        outputEl.textContent = d.draftText || "";
+
+        document.getElementById("projectName").value = project.name || "";
+        document.getElementById("projectTags").value = project.tags || "";
+
+        saveAll();
+        addLog("INFO", "프로젝트 불러오기", { name: project.name });
+        renderSummary();
+      }
+
+      function renderLogs() {
+        const list = document.getElementById("logList");
+        list.innerHTML = "";
+        if (logs.length === 0) {
+          const li = document.createElement("li");
+          const left = document.createElement("div");
+          left.className = "log-left";
+          const lvl = document.createElement("span");
+          lvl.className = "log-level INFO";
+          lvl.textContent = "INFO";
+          const msg = document.createElement("span");
+          msg.className = "log-msg";
+          msg.textContent = "아직 저장된 로그가 없습니다.";
+          left.appendChild(lvl);
+          left.appendChild(msg);
+          const time = document.createElement("span");
+          time.className = "log-time";
+          time.textContent = "-";
+          li.appendChild(left);
+          li.appendChild(time);
+          list.appendChild(li);
+          return;
+        }
+
+        logs
+          .slice()
+          .sort((a, b) => (a.time < b.time ? 1 : -1))
+          .slice(0, 40)
+          .forEach((log) => {
+            const li = document.createElement("li");
+            const left = document.createElement("div");
+            left.className = "log-left";
+
+            const lvl = document.createElement("span");
+            lvl.className = "log-level " + log.level;
+            lvl.textContent = log.level;
+
+            const msg = document.createElement("span");
+            msg.className = "log-msg";
+            msg.textContent = log.message;
+
+            left.appendChild(lvl);
+            left.appendChild(msg);
+
+            const time = document.createElement("span");
+            time.className = "log-time";
+            time.textContent = formatKoreanDateTime(log.time);
+
+            li.appendChild(left);
+            li.appendChild(time);
+            list.appendChild(li);
+          });
+      }
+
+      function renderSummary() {
+        const summaryProjectCount = document.getElementById("summaryProjectCount");
+        const summaryLastProject = document.getElementById("summaryLastProject");
+        const summaryLastProjectType = document.getElementById("summaryLastProjectType");
+        const summaryLastOutput = document.getElementById("summaryLastOutput");
+        const summaryLastError = document.getElementById("summaryLastError");
+
+        summaryProjectCount.textContent = projects.length + "개";
+
+        if (projects.length > 0) {
+          const sorted = projects.slice().sort((a, b) => (a.updatedAt < b.updatedAt ? 1 : -1));
+          const latest = sorted[0];
+          const typeLabelMap = {
+            blog: "블로그",
+            web: "홈페이지",
+            email: "메일",
+            sns: "SNS",
+            sheet: "요약",
+          };
+          const typeLabel = typeLabelMap[latest.data.freeType] || "-";
+          summaryLastProject.textContent = latest.name || "-";
+          summaryLastProjectType.textContent =
+            (latest.data.freeChannel || "-") + " / " + typeLabel;
+        } else {
+          summaryLastProject.textContent = "-";
+          summaryLastProjectType.textContent = "-";
+        }
+
+        summaryLastOutput.textContent = state.lastOutputPreview || "-";
+
+        const latestError = logs
+          .slice()
+          .sort((a, b) => (a.time < b.time ? 1 : -1))
+          .find((l) => l.level === "WARN" || l.level === "ERROR");
+        if (latestError) {
+          summaryLastError.textContent = latestError.message;
+        } else {
+          summaryLastError.textContent = "없음";
+        }
+      }
+
+      function clearLogs() {
+        if (!confirm("모든 로그를 삭제할까요?")) return;
+        logs = [];
+        saveAll();
+        renderLogs();
+        renderSummary();
+      }
+
+      function sourceExample() {
+        document.getElementById("srcType").value = "report";
+        document.getElementById("srcTitle").value =
+          "2026년 글로벌 반도체용 글라스 서브스트레이트 시장 보고서";
+        document.getElementById("srcPublisher").value = "Fuji Keizai (예시)";
+        document.getElementById("srcYear").value = "2025-2026";
+        document.getElementById("srcCode").value = "WIC-GLASS-2026-EXAMPLE";
+        document.getElementById("srcNote").value =
+          "국책연구소·반도체 패키징 관련 고객용 예시.\n고객 관심 분야: 글라스 서브스트레이트, 첨단 패키지.";
+        document.getElementById("srcSafety").value =
+          "목차·개요 수준만 사용. 수치·그래프 직접 인용 금지. 발행사·연도 명시 필수.";
+      }
+
+      function sourceReset() {
+        document.getElementById("srcType").value = "";
+        document.getElementById("srcTitle").value = "";
+        document.getElementById("srcPublisher").value = "";
+        document.getElementById("srcYear").value = "";
+        document.getElementById("srcCode").value = "";
+        document.getElementById("srcNote").value = "";
+        document.getElementById("srcSafety").value = "";
+      }
+
+      function freeExample() {
+        document.getElementById("freeType").value = "blog";
+        document.getElementById("freeChannel").value = "Naver 블로그 (WIC 공식)";
+        document.getElementById("freeAudience").value = "국책연구소·기업 R&D 연구원";
+        document.getElementById("freeLength").value = "3~4문단, 약 700자";
+        document.getElementById("freeTone").value = "차분한 안내, 영업 느낌 최소, 실무 중심";
+        document.getElementById("freeLanguage").value = "ko";
+      }
+
+      function freeReset() {
+        document.getElementById("freeType").value = "";
+        document.getElementById("freeChannel").value = "";
+        document.getElementById("freeAudience").value = "";
+        document.getElementById("freeLength").value = "";
+        document.getElementById("freeTone").value = "";
+        document.getElementById("freeLanguage").value = "ko";
+      }
+
+      function init() {
+        loadAll();
+        renderProjects();
+        renderLogs();
+        renderSummary();
+
+        document
+          .getElementById("btnGenerateDraft")
+          .addEventListener("click", generateDraft);
+        document.getElementById("btnCopyDraft").addEventListener("click", copyDraft);
+
+        document
+          .getElementById("btnSaveProject")
+          .addEventListener("click", saveProject);
+        document
+          .getElementById("btnRefreshProjects")
+          .addEventListener("click", renderProjects);
+        document
+          .getElementById("projectSearch")
+          .addEventListener("input", renderProjects);
+
+        document
+          .getElementById("btnRefreshLogs")
+          .addEventListener("click", renderLogs);
+        document.getElementById("btnClearLogs").addEventListener("click", clearLogs);
+
+        document
+          .getElementById("btnRefreshSummary")
+          .addEventListener("click", renderSummary);
+
+        document
+          .getElementById("btnSourceExample")
+          .addEventListener("click", sourceExample);
+        document
+          .getElementById("btnSourceReset")
+          .addEventListener("click", sourceReset);
+
+        document
+          .getElementById("btnFreeExample")
+          .addEventListener("click", freeExample);
+        document
+          .getElementById("btnFreeReset")
+          .addEventListener("click", freeReset);
+
+        addLog("INFO", "World Free Content Maker 준비 완료", {
+          toolId: 25,
+          module: "world_free_content",
+        });
+        renderLogs();
+        renderSummary();
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
